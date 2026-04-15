@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ivan Lendl – Legenda, která se zrodila zde</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400&family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --bg: #07090f;
+      --bg2: #0e1320;
+      --card: #111827;
+      --card-hover: #162035;
+      --gold: #c9a227;
+      --gold-l: #e8c348;
+      --red: #b01c1c;
+      --white: #f0f0f0;
+      --muted: #8b96b0;
+      --border: #1e2d4a;
+      --line: rgba(201,162,39,0.55);
+      --radius: 12px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font-family: 'Open Sans', sans-serif;
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* ─── HERO ──────────────────────────────────────────── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 80px 24px 100px;
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 40%, rgba(201,162,39,.07) 0%, transparent 70%),
+        linear-gradient(180deg, #07090f 0%, #0b1220 60%, #07090f 100%);
+      overflow: hidden;
+    }
+
+    /* subtle tennis court lines */
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(255,255,255,.025) 80px),
+        repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(255,255,255,.025) 80px);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      border: 1px solid rgba(201,162,39,.45);
+      background: rgba(201,162,39,.08);
+      color: var(--gold-l);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      padding: 7px 22px;
+      border-radius: 100px;
+      margin-bottom: 28px;
+    }
+
+    .hero-name {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(56px, 13vw, 130px);
+      font-weight: 900;
+      line-height: .95;
+      letter-spacing: -3px;
+      color: var(--white);
+      margin-bottom: 6px;
+    }
+    .hero-name .gold { color: var(--gold-l); }
+
+    .hero-dates {
+      font-size: 13px;
+      letter-spacing: 4px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-bottom: 20px;
+    }
+
+    .hero-tagline {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      font-size: clamp(16px, 3vw, 22px);
+      color: var(--gold);
+      margin-bottom: 54px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 0;
+      flex-wrap: wrap;
+      justify-content: center;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      backdrop-filter: blur(4px);
+    }
+
+    .stat {
+      padding: 22px 36px;
+      border-right: 1px solid var(--border);
+      text-align: center;
+      min-width: 130px;
+    }
+    .stat:last-child { border-right: none; }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 42px;
+      font-weight: 700;
+      color: var(--gold-l);
+      line-height: 1;
+    }
+    .stat-lbl {
+      font-size: 10px;
+      letter-spacing: 2px;
+      color: var(--muted);
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 32px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      animation: bounce 2s infinite;
+    }
+    .scroll-hint svg { width: 18px; opacity: .6; }
+    @keyframes bounce { 0%,100%{transform:translateX(-50%) translateY(0)} 50%{transform:translateX(-50%) translateY(6px)} }
+
+    /* ─── INTRO ─────────────────────────────────────────── */
+    .intro {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 70px 24px;
+      text-align: center;
+    }
+    .intro p {
+      font-size: 17px;
+      color: var(--muted);
+      line-height: 1.85;
+    }
+    .intro p b { color: var(--gold-l); font-weight: 600; }
+
+    /* ─── SECTION HEADER ────────────────────────────────── */
+    .sec-head {
+      text-align: center;
+      padding: 0 24px 56px;
+    }
+    .sec-head h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(28px, 5vw, 46px);
+      color: var(--white);
+      margin-bottom: 14px;
+    }
+    .gold-rule {
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(to right, transparent, var(--gold), transparent);
+      margin: 0 auto;
+    }
+
+    /* ─── TIMELINE ──────────────────────────────────────── */
+    .tl-wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 0 24px 100px;
+      position: relative;
+    }
+
+    /* central spine */
+    .tl-wrap::before {
+      content: '';
+      position: absolute;
+      left: 50%;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: linear-gradient(to bottom, transparent 0%, var(--line) 5%, var(--line) 95%, transparent 100%);
+      transform: translateX(-50%);
+    }
+
+    .tl-item {
+      display: grid;
+      grid-template-columns: 1fr 56px 1fr;
+      margin-bottom: 36px;
+      align-items: start;
+    }
+
+    /* odd = card on left, even = card on right */
+    .tl-item:nth-child(odd)  .tl-card { grid-column: 1; }
+    .tl-item:nth-child(odd)  .tl-dot  { grid-column: 2; }
+    .tl-item:nth-child(odd)  .tl-spacer { grid-column: 3; }
+
+    .tl-item:nth-child(even) .tl-spacer { grid-column: 1; order: -1; }
+    .tl-item:nth-child(even) .tl-dot  { grid-column: 2; }
+    .tl-item:nth-child(even) .tl-card { grid-column: 3; }
+
+    .tl-dot {
+      display: flex;
+      justify-content: center;
+      padding-top: 28px;
+    }
+    .tl-dot-inner {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--gold);
+      border: 3px solid var(--bg);
+      box-shadow: 0 0 0 2px var(--gold);
+      flex-shrink: 0;
+    }
+
+    .tl-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px 24px 48px;
+      cursor: pointer;
+      transition: border-color .25s, transform .25s, box-shadow .25s;
+      position: relative;
+      user-select: none;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tl-card:hover {
+      border-color: rgba(201,162,39,.5);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 35px rgba(201,162,39,.12);
+    }
+    .tl-card.open {
+      border-color: var(--gold);
+      background: var(--card-hover);
+      box-shadow: 0 12px 40px rgba(201,162,39,.18);
+    }
+
+    .tl-year {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--gold-l);
+      line-height: 1;
+      margin-bottom: 6px;
+    }
+    .tl-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .tl-preview {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* toggle button */
+    .tl-toggle {
+      position: absolute;
+      bottom: 14px;
+      right: 14px;
+      width: 28px; height: 28px;
+      border: 1px solid var(--border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--gold);
+      font-size: 18px;
+      font-weight: 300;
+      transition: transform .3s, border-color .3s;
+      line-height: 1;
+    }
+    .tl-card.open .tl-toggle { transform: rotate(45deg); border-color: var(--gold); }
+
+    /* detail panel */
+    .tl-detail {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .45s cubic-bezier(.4,0,.2,1), opacity .3s;
+      opacity: 0;
+    }
+    .tl-detail.open {
+      max-height: 800px;
+      opacity: 1;
+    }
+    .tl-detail-inner {
+      margin-top: 18px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+    }
+    .tl-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+    .tag {
+      background: rgba(201,162,39,.12);
+      color: var(--gold);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 100px;
+    }
+    .tl-detail-inner p {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.85;
+      margin-bottom: 12px;
+    }
+    .tl-detail-inner p:last-child { margin-bottom: 0; }
+    .tl-detail-inner p b { color: var(--white); font-weight: 600; }
+    .tl-detail-inner p em { color: var(--gold-l); font-style: normal; font-weight: 600; }
+
+    .tl-spacer { display: block; }
+
+    /* ─── QR SECTION ────────────────────────────────────── */
+    .qr-sec {
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      padding: 70px 24px;
+      text-align: center;
+    }
+    .qr-sec h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+    .qr-sec p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 32px;
+    }
+    #qrcode {
+      display: inline-block;
+      padding: 14px;
+      background: #fff;
+      border-radius: 10px;
+    }
+    .qr-url {
+      margin-top: 14px;
+      font-size: 12px;
+      color: var(--gold);
+      word-break: break-all;
+    }
+
+    /* ─── FOOTER ─────────────────────────────────────────── */
+    footer {
+      background: #040507;
+      border-top: 1px solid var(--border);
+      padding: 48px 24px;
+      text-align: center;
+    }
+    .footer-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px;
+      color: var(--gold-l);
+      margin-bottom: 8px;
+    }
+    .footer-legend {
+      font-family: 'Playfair Display', serif;
+      font-style: italic;
+      color: var(--muted);
+      font-size: 15px;
+      margin-bottom: 4px;
+    }
+    .footer-sub {
+      font-size: 12px;
+      color: #4a5568;
+      letter-spacing: 1px;
+    }
+
+    /* ─── RESPONSIVE ────────────────────────────────────── */
+    @media (max-width: 720px) {
+      .tl-wrap::before { left: 22px; }
+
+      .tl-item {
+        display: flex;
+        flex-direction: column;
+        padding-left: 52px;
+        position: relative;
+      }
+      .tl-dot {
+        position: absolute;
+        left: 0; top: 24px;
+        padding: 0;
+      }
+      .tl-spacer { display: none; }
+      .tl-card { width: 100%; }
+
+      .hero-stats { flex-direction: column; }
+      .stat { border-right: none; border-bottom: 1px solid var(--border); }
+      .stat:last-child { border-bottom: none; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ══════════════════  HERO  ══════════════════ -->
+<section class="hero">
+  <div class="hero-badge">Tenisový klub Ostrava &nbsp;·&nbsp; Čestný člen</div>
+  <h1 class="hero-name">IVAN <span class="gold">LENDL</span></h1>
+  <p class="hero-dates">7. 3. 1960, Moravská Ostrava</p>
+  <p class="hero-tagline">„Legenda Ivan Lendl zde se zrodila"</p>
+  <div class="hero-stats">
+    <div class="stat">
+      <div class="stat-num">8</div>
+      <div class="stat-lbl">Grand Slam titulů</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">94</div>
+      <div class="stat-lbl">ATP titulů</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">270</div>
+      <div class="stat-lbl">Týdnů na světové 1</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">157</div>
+      <div class="stat-lbl">Týdnů v řadě na #1</div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+    procházet
+  </div>
+</section>
+
+<!-- ══════════════════  INTRO  ══════════════════ -->
+<section class="intro">
+  <p>
+    Ivan Lendl se narodil <b>7. března 1960 v Moravské Ostravě</b> rodičům Olze a Jiřímu –
+    oběma aktivním tenistům <b>našeho klubu</b>. Na kurtech, kde začínal, rostl talent, který
+    měl navždy změnit světový tenis. Lendl dominoval celá osmdesátá léta a stal se
+    vzorem fyzické přípravy a mentální síly pro celé generace hráčů. Dnes je
+    <b>čestným členem našeho klubu</b>.
+  </p>
+</section>
+
+<!-- ══════════════════  TIMELINE  ══════════════════ -->
+<div class="sec-head">
+  <h2>Cesta k vrcholu</h2>
+  <div class="gold-rule"></div>
+</div>
+
+<div class="tl-wrap">
+
+  <!-- 1 · NAROZEN -->
+  <div class="tl-item">
+    <div class="tl-card">
+      <div class="tl-year">7. 3. 1960</div>
+      <div class="tl-title">🏠 Narozen v Moravské Ostravě</div>
+      <div class="tl-preview">Prvé kroky budoucí světové jedničky – v rodném městě, v rodině tenistů <em>našeho klubu</em>.</div>
+      <div class="tl-toggle">+</div>
+      <div class="tl-detail">
+        <div class="tl-detail-inner">
+          <div class="tl-tags"><span class="tag">Ostrava</span><span class="tag">Začátky</span></div>
+          <p>Ivan Lendl přišel na svět <b>7. března 1960 v Moravské Ostravě</b>. Jeho rodiče, Olga Lendlová a Jiří Lendl, byli oba aktivními tenisty <em>našeho klubu</em> – maminka Olga byla druhá tenistka v tehdejším Československu.</p>
+          <p>Malý Ivan vyrůstal doslova na kurtech. Raketu dostal do ruky velmi záhy a jeho mimořádný talent byl patrný od samého počátku. Ostrava tak dala světovému tenisu jednoho z jeho největších hráčů všech dob.</p>
+        </div>
+      </div>
+    </div>
+    <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+    <div class="tl-spacer"></div>
+  </div>
+
+  <!-- 2 · ORANGE BOWL -->
+  <div class="tl-item">
+    <div class="tl-spacer"></div>
+    <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+    <div class="tl-card">
+      <div class="tl-year">1977</div>
+      <div class="tl-title">🏆 Orange Bowl – Miami</div>
+      <div class="tl-preview">Vítěz nejprestižnějšího juniorského turnaje světa v pouhých 17 letech.</div>
+      <div class="tl-toggle">+</div>
+      <div class="tl-detail">
+        <div class="tl-detail-inner">
+          <div class="tl-tags"><span class="tag">Junior</span><span class="tag">USA</span><span class="tag">1. velký titul</span></div>
+          <p>V pouhých 17 letech triumfoval Lendl na turnaji <b>Orange Bowl</b> v Miami. Tento turnaj se považuje za neoficiální juniorské mistrovství světa – většina jeho vítězů se stala pozdějšími světovými jedničkami.</p>
+          <p>Pro tenisový svět to byl jasný signál: přichází mimořádný talent. Záhy po tomto úspěchu přestoupil Lendl do profesionálních řad a okamžitě začal sbírat tituly na ATP Tour. Už v roce 1980 získal svůj <b>první ATP titul</b> a do roku 1982 měl na kontě přes 15 titulů.</p>
+          <p>Zajímavost: Ze stejného turnaje vzešly ikony jako Björn Borg, Jimmy Connors nebo Andre Agassi – Lendl byl v té době v jejich úrovni ještě jako juniorský hráč.</p>
+          <div class="match-block">
+            <div class="match-block-title">⚡ Nejlepší výsledky 1977–1979 (rané ATP tituly)</div>
+            <table class="match-table">
+              <thead><tr><th>Rok</th><th>Turnaj</th><th>Finálový soupeř</th><th>Výsledek</th></tr></thead>
+              <tbody>
+                <tr><td class="match-year-col">1977</td><td class="match-round">Orange Bowl (Miami)</td><td class="match-opp">Hubert Bdel</td><td class="match-score win">vítěz ✓</td></tr>
+                <tr><td class="match-year-col">1980</td><td class="match-round">Internazionali d'Italia (Řím)</td><td class="match-opp">Guillermo Vilas</td><td class="match-score win">6:4, 6:4 ✓</td></tr>
+                <tr><td class="match-year-col">1980</td><td class="match-round">Canadian Open (Montreal)</td><td class="match-opp">Harold Solomon</td><td class="match-score win">6:3, 6:4 ✓</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3 · MČSSR -->
+  <div class="tl-item">
+    <div class="tl-card">
+      <div class="tl-year">1978 / 1979</div>
+      <div class="tl-title">🥇 Mistr Československa (MČSSR)</div>
+      <div class="tl-preview">Dvakrát po sobě nejlepší tenista celého Československa – jako teenager.</div>
+      <div class="tl-toggle">+</div>
+      <div class="tl-detail">
+        <div class="tl-detail-inner">
+          <div class="tl-tags"><span class="tag">Mistrovství</span><span class="tag">Česko</span></div>
+          <p>Jako teenager potvrdil Lendl svou výjimečnost v domácí konkurenci – v letech <b>1978 a 1979</b> se stal mistrem Československa (MČSSR). Dva tituly po sobě jdoucí nebyly nic obvyklého a jasně ukázaly, kdo bude dominovat domácímu tenisu.</p>
+          <p>Zároveň v té době sbíral první tituly na ATP Tour – byl to neobyčejný nástup do světa profesionálního tenisu. Kombinace juniorského mistrovství světa (Orange Bowl) a dvou národních titulů zapsala jeho jméno jako jasného favorita budoucnosti.</p>
+          <div class="match-block">
+            <div class="match-block-title">🏅 Přehled titulů MČSSR</div>
+            <table class="match-table">
+              <thead><tr><th>Rok</th><th>Kolo</th><th>Soupeř</th><th>Výsledek</th></tr></thead>
+              <tbody>
+                <tr><td class="match-year-col">1978</td><td class="match-round">Finále</td><td class="match-opp">Pavel Složil</td><td class="match-score win">vítěz ✓</td></tr>
+                <tr><td class="match-year-col">1979</td><td class="match-round">Finále</td><td class="match-opp">Tomáš Šmíd</td><td class="match-score win">vítěz ✓</td></tr>
+              </tbody>
+            </table>
+            <p style="margin-top:12px;">Lendl byl tehdy teprve 18–19letý hráč, přesto pokořil zkušenější profesionály. Tomáš Šmíd se stal jeho dlouholetým deblpartnerem v Davis Cupu.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+    <div class="tl-spacer"></div>
+  </div>
+
+  <!-- 4 · DAVIS CUP 1980 -->
+  <div class="tl-item">
+    <div class="tl-spacer"></div>
+    <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+    <div class="tl-card">
+      <div class="tl-year">1980</div>
+      <div class="tl-title">🏆 Vítězství v Davis Cupu</div>
+      <div class="tl-preview">Klíčová role při historickém triumfu Česků – finále proti Itálii 4:1.</div>
+      <div class="tl-toggle">+</div>
+      <div class="tl-detail">
+        <div class="tl-detail-inner">
+          <div class="tl-tags"><span class="tag">Tým</span><span class="tag">Davis Cup</span><span class="tag">Reprezentace</span></div>
+          <p>Rok 1980 byl pro československý tenis historickým. Tým s dvacetiletým Lendlem v čele zvítězil v <b>Davis Cupu</b> – nejprestižnější soutěži národních výběrů v tenise. Ve finále zdolali Itálii výsledkem <b>4:1</b>.</p>
+          <p>Ivan Lendl sehrál klíčovou roli v celém turnaji a za svůj výkon sklidil obrovský obdiv. Toto kolektivní vítězství přidalo k jeho kariéře rozměr týmového hráče, který bývá u špičkových individualistů vzácný.</p>
+          <p>Zajímavost: Československo vyhrálo Davis Cup také v roce 1975 (Kodeš, Navrátilová) a 1981 – zlatá éra českého tenisu.</p>
+          <div class="match-block">
+            <div class="match-block-title">🎾 Finále Davis Cupu 1980 – ČSSR vs. Itálie (Praha) · Výsledek: 4:1</div>
+            <table class="match-table">
+              <thead><tr><th>Den</th><th>Zápas</th><th>Soupeř</th><th>Skóre</th></tr></thead>
+              <tbody>
+                <tr><td class="match-year-col">Den 1</td><td class="match-round">Dvouhry #1</td><td class="match-opp">Lendl vs. Barazzutti</td><td class="match-score win">6:3, 3:6, 6:3, 6:3 ✓</td></tr>
+                <tr><td class="match-year-col">Den 1</td><td class="match-round">Dvouhry #2</td><td class="match-opp">Šmíd vs. Panatta</td><td class="match-score win">6:4, 3:6, 6:3, 3:6, 6:4 ✓</td></tr>
+                <tr><td class="match-year-col">Den 2</td><td class="match-round">Čtyřhry</td><td class="match-opp">Šmíd/Lendl vs. Bertolucci/Panatta</td><td class="match-score loss">4:6, 3:6, 6:3, 6:3, 3:6 ✗</td></tr>
+                <tr><td class="match-year-col">Den 3</td><td class="match-round">Dvouhry #1</td><td class="match-opp">Lendl vs. Panatta</td><td class="match-score win">6:4, 6:4, 6:4 ✓</td></tr>
+                <tr><td class="match-year-col">Den 3</td><td class="match-round">Dvouhry #2</td><td class="match-opp">Šmíd vs. Barazzutti</td><td class="match-score win">6:2, 6:4 ✓</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5 · SVĚTOVÁ 1 -->
+  <div class="tl-item">
+    <div class="tl-card">
+      <div class="tl-year">1983</div>
+      <div class="tl-title">🌍 Světová jednička – ATP #1</div>
+      <div class="tl-preview">Poprvé na vrcholu světového žebříčku – začátek éry absolutní dominance.</div>
+      <div class="tl-toggle">+</div>
+      <div class="tl-detail">
+        <div class="tl-detail-inner">
+          <div class="tl-tags"><span class="tag">ATP #1</span><span class="tag">Světový rekord</span><span class="tag">Dominance</span></div>
+          <p>V roce 1983 poprvé dosáhl Ivan Lendl <b>první příčky světového žebříčku ATP</b>. Tuto pozici pak obsadil celkem <b>270 týdnů</b>, z toho <b>157 po sobě jdoucích</b> – jeden z nejdelších nepřetržitých období v historii mužského tenisu.</p>
+          <p>Lendlova dominance nebyla náhoda. Jako úplně první profesionální tenista zavedl systematický <b>vědecký přístup k fyzické přípravě</b>, změnil jídelníček (žádný cukr, přísná dieta), denně trénoval 6–8 hodin a jako průkopník využíval sportovní psychologii.</p>
+          <p>Celá 80. léta se nesla v duchu soubojů <em>Lendl–McEnroe–Connors–Becker–Edberg</em>. Lendl byl nejkonzistentnějším ze všech a ukázal světu, co znamená moderní profesionalita.</p>
+          <div class="match-block">
+            <div class="match-block-title">🔥 Klíčové zápasy na cestě na světovou 1 (1982–1983)</div>
+            <table class="match-table">
+              <thead><tr><th>Rok</th><th>Turnaj / Kolo</th><th>Soupeř</th><th>Skóre</th></tr></thead>
+              <tbody>
+                <tr><td class="match-year-col">1982</td><td class="match-round">Masters – Finále (MSG New York)</td><td class="match-opp">John McEnroe</td><td class="match-score win">6:4, 6:4, 6:2 ✓</td></tr>
+                <tr><td class="match-year-col">1983</td><td class="match-round">Roland Garros – Finále</td><td class="match-opp">Christophe Roger-Vasselin</td><td class="match-score loss">semifinálový výpadek ✗</td></tr>
+                <tr><td class="match-year-col">1983</td><td class="match-round">US Open – Finále</td><td class="match-opp">Jimmy Connors</td><td class="match-score loss">6:3, 6:7, 7:5, 6:0 ✗</td></tr>
+                <tr><td class="match-year-col">1983</td><td class="match-round">ATP Tour – celkový titul</td><td class="match-opp">—</td><td class="match-score win">14 titulů v sezóně ✓</td></tr>
+                <tr><td class="match-year-col">1985</td><td class="match-round">Masters Cup – Finále</td><td class="match-opp">John McEnroe</td><td class="match-score win">6:2, 7:6, 6:3 ✓</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+    <div class="tl-spacer"></div>
+  </div>
+
+  <!-- 6 · ROLAND GARROS -->
+  <div class="tl-item">
+    <div class="tl-spacer"></div>
+    <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+    <div class="tl-card">
+      <div class="tl-year">1984 · 1986 · 1987</div>
+      <div class="tl-title">🏆 Roland Garros – tři tituly</div>
+      <div class="tl-preview">Král antukového dvora – tři vítězství na nejslavnějším pařížském turnaji.</div>
+      <div class="tl-toggle">+</div>
+      <div class="tl-detail">
+        <div class="tl-detail-inner">
+          <div class="tl-tags"><span class="tag">Grand Slam</span><span class="tag">Paříž</span><span class="tag">Antuka</span></div>
+          <p>Roland Garros byl Lendlovým domovem. <b>Třikrát vyhrál French Open</b> v Paříži (1984, 1986, 1987) a ve finálech se celkem představil pětkrát.</p>
+          <p>Nejdramatičtější bylo <b>finále 1984 proti Johnu McEnroeovi</b>. McEnroe vedl 2:0 na sety a zdálo se, že vítěze známe. Lendl ho však mentálně zlomil a předvedl neuvěřitelný obrat – zápas otočil na <b>3:2</b>. Tohle vítězství bylo přelomem – psychicky ho posunulo na zcela novou úroveň.</p>
+          <p>Na antuce se jeho hra – topspin z obou stran, obrovská výdrž a fyzická síla – projevila nejlépe. Lendl byl stvořen pro pomalé kurty a tvrdou práci.</p>
+          <div class="match-block">
+            <div class="match-block-title">🏆 Výsledky finálových zápasů – Roland Garros</div>
+            <table class="match-table">
+              <thead><tr><th>Rok</th><th>Soupeř</th><th>Sety</th><th>Výsledek</th></tr></thead>
+              <tbody>
+                <tr>
+                  <td class="match-year-col">1984</td>
+                  <td class="match-opp">John McEnroe 🇺🇸</td>
+                  <td class="match-round">3–6, 2–6, 6–4, 7–5, 7–5</td>
+                  <td class="match-score win">VÍTĚZ ✓</td>
+                </tr>
+                <tr>
+                  <td class="match-year-col">1985</td>
+                  <td class="match-opp">Mats Wilander 🇸🇪</td>
+                  <td class="match-round">0–6, 2–6, 4–6</td>
+                  <td class="match-score loss">finalista ✗</td>
+                </tr>
+                <tr>
+                  <td class="match-year-col">1986</td>
+                  <td class="match-opp">Mikael Pernfors 🇸🇪</td>
+                  <td class="match-round">6–3, 6–2, 6–4</td>
+                  <td class="match-score win">VÍTĚZ ✓</td>
+                </tr>
+                <tr>
+                  <td class="match-year-col">1987</td>
+                  <td class="match-opp">Mats Wilander 🇸🇪</td>
+                  <td class="match-round">7–5, 6–2, 3–6, 7–6(3)</td>
+                  <td class="match-score win">VÍTĚZ ✓</td>
+                </tr>
+                <tr>
+                  <td class="match-year-col">1989</td>
+                  <td class="match-opp">Michael Chang 🇺🇸</td>
+                  <td class="match-round">3–6, 7–5, 4–6, 4–6</td>
+                  <td class="match-score loss">finalista ✗</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7 · US OPEN + EMIGRACE -->
+  <div class="tl-item">
+    <div class="tl-card">
+      <div class="tl-year">1985 · 1986 · 1987</div>
+      <div class="tl-title">🏆 US Open – tři tituly + Emigrace do USA</div>
+      <div class="tl-preview">Tři po sobě jdoucí triumfy v New Yorku. V roce 1986 se přestěhoval do USA.</div>
+      <div class="tl-toggle">+</div>
+      <div class="tl-detail">
+        <div class="tl-detail-inner">
+          <div class="tl-tags"><span class="tag">Grand Slam</span><span class="tag">New York</span><span class="tag">Emigrace 1986</span></div>
+          <p>Tři po sobě jdoucí vítězství na <b>US Open</b> (1985, 1986, 1987) potvrdila Lendlovu absolutní dominanci v mužském tenise. Flushing Meadows se stalo jeho druhým domovem – rychlý tvrdý povrch dokonale odpovídal jeho silnému servisu a forhendovému topspinu.</p>
+          <p>V roce <b>1986</b> se Ivan Lendl přestěhoval natrvalo do <b>USA</b> (Greenwich, Connecticut). Odchod byl v tehdejším Československu kontroverzní, ale umožnil mu plně se věnovat kariéře bez politických komplikací komunistického režimu. O několik let later získal americké občanství.</p>
+          <p>Celkem na US Open hrál finále osmkrát – absolutní rekord turnaje. Z dalších grandslamů chyběl jen Wimbledon – ve dvou finálech ho zastavili Becker a Cash.</p>
+          <div class="match-block">
+            <div class="match-block-title">🏆 Finálové zápasy – US Open (3 tituly)</div>
+            <table class="match-table">
+              <thead><tr><th>Rok</th><th>Soupeř</th><th>Sety</th><th>Výsledek</th></tr></thead>
+              <tbody>
+                <tr><td class="match-year-col">1985</td><td class="match-opp">John McEnroe 🇺🇸</td><td class="match-round">7–6(1), 6–3, 6–4</td><td class="match-score win">VÍTĚZ ✓</td></tr>
+                <tr><td class="match-year-col">1986</td><td class="match-opp">Miloslav Mečíř 🇨🇿</td><td class="match-round">6–4, 6–2, 6–0</td><td class="match-score win">VÍTĚZ ✓</td></tr>
+                <tr><td class="match-year-col">1987</td><td class="match-opp">Mats Wilander 🇸🇪</td><td class="match-round">6–7(9), 6–0, 7–6(4), 6–4</td><td class="match-score win">VÍTĚZ ✓</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="match-block">
+            <div class="match-block-title">💔 Finálové zápasy – Wimbledon (2× finalista)</div>
+            <table class="match-table">
+              <thead><tr><th>Rok</th><th>Soupeř</th><th>Sety</th><th>Výsledek</th></tr></thead>
+              <tbody>
+                <tr><td class="match-year-col">1986</td><td class="match-opp">Boris Becker 🇩🇪</td><td class="match-round">6–4, 6–3, 7–5</td><td class="match-score loss">finalista ✗</td></tr>
+                <tr><td class="match-year-col">1987</td><td class="match-opp">Pat Cash 🇦🇺</td><td class="match-round">7–6, 6–2, 7–5</td><td class="match-score loss">finalista ✗</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+    <div class="tl-spacer"></div>
+  </div>
+
+  <!-- 8 · AUSTRALIAN OPEN -->
+  <div class="tl-item">
+    <div class="tl-spacer"></div>
+    <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+    <div class="tl-card">
+      <div class="tl-year">1989 / 1990</div>
+      <div class="tl-title">🏆 Australian Open – dva tituly</div>
+      <div class="tl-preview">Dokonal sbírku – celkem 8 grandslamů. Chyběl jen Wimbledon.</div>
+      <div class="tl-toggle">+</div>
+      <div class="tl-detail">
+        <div class="tl-detail-inner">
+          <div class="tl-tags"><span class="tag">Grand Slam</span><span class="tag">Melbourne</span><span class="tag">8. grandslamový titul</span></div>
+          <p>V letech <b>1989 a 1990</b> ovládl Ivan Lendl Australian Open v Melbourne a potvrdil, že dokáže vyhrávat na všech površích a na všech grandslamech. Celkem tak dosáhl na <b>8 grandslamových titulů</b>.</p>
+          <p>Jedinou výjimkou zůstal <b>Wimbledon</b> – dvakrát hrál finále (1986 a 1987), ale tráva mu o fous vždy unikla. Fanoušci i experti se dodnes ptají, jaká by byla jeho sbírka na jiném zdravotním osudu.</p>
+          <p>Lendl patří mezi hrstku tenistů v historii, kteří vyhráli minimálně tři různé Grand Slamy a strávili více než 250 týdnů na první příčce světového žebříčku.</p>
+          <div class="match-block">
+            <div class="match-block-title">🏆 Finálové zápasy – Australian Open</div>
+            <table class="match-table">
+              <thead><tr><th>Rok</th><th>Soupeř</th><th>Sety</th><th>Výsledek</th></tr></thead>
+              <tbody>
+                <tr><td class="match-year-col">1989</td><td class="match-opp">Miloslav Mečíř 🇨🇿</td><td class="match-round">6–2, 6–2, 6–2</td><td class="match-score win">VÍTĚZ ✓</td></tr>
+                <tr><td class="match-year-col">1990</td><td class="match-opp">Stefan Edberg 🇸🇪</td><td class="match-round">4–6, 7–6(3), 5–2 ret.</td><td class="match-score win">VÍTĚZ ✓</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="match-block">
+            <div class="match-block-title">📊 Přehled grandslamových titulů</div>
+            <table class="match-table">
+              <thead><tr><th>Turnaj</th><th>Tituly</th><th>Roky</th></tr></thead>
+              <tbody>
+                <tr><td class="match-opp">Roland Garros 🇫🇷</td><td class="match-score win">3 ✓</td><td class="match-round">1984, 1986, 1987</td></tr>
+                <tr><td class="match-opp">US Open 🇺🇸</td><td class="match-score win">3 ✓</td><td class="match-round">1985, 1986, 1987</td></tr>
+                <tr><td class="match-opp">Australian Open 🇦🇺</td><td class="match-score win">2 ✓</td><td class="match-round">1989, 1990</td></tr>
+                <tr><td class="match-opp">Wimbledon 🇬🇧</td><td class="match-score loss">0 ✗</td><td class="match-round">2× finalista (1986, 1987)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 9 · KONEC KARIÉRY -->
+  <div class="tl-item">
+    <div class="tl-card">
+      <div class="tl-year">1994</div>
+      <div class="tl-title">🎾 Konec profesionální kariéry</div>
+      <div class="tl-preview">Po 16 letech na ATP Tour řekl sbohem – kvůli zdravotním problémům s páteří.</div>
+      <div class="tl-toggle">+</div>
+      <div class="tl-detail">
+        <div class="tl-detail-inner">
+          <div class="tl-tags"><span class="tag">Rozloučení</span><span class="tag">Odkaz</span><span class="tag">94 titulů</span></div>
+          <p>V roce 1994 ukončil Ivan Lendl profesionální kariéru kvůli <b>degenerativnímu onemocnění plotýnek</b>, které mu způsobovalo chronické bolesti zad a znemožňovalo plnohodnotnou hru na nejvyšší úrovni.</p>
+          <p>Bilance jeho kariéry mluví sama za sebe: <b>94 titulů ATP</b>, 8 grandslamových titulů, 270 týdnů na světové jedničce, celkové výdělky přes <b>21 milionů dolarů</b>. V anketách odborníků je pravidelně řazen mezi 5–10 nejlepších tenistů všech dob.</p>
+          <p>Po skončení kariéry se věnoval golfu (dosáhl handicapu +3.4), rodině a výchově čtyř dcer. Do světa tenisu se vrátil až v roce 2012 – tentokrát jako kouč.</p>
+          <div class="match-block">
+            <div class="match-block-title">📊 Kariérní statistiky (1978–1994)</div>
+            <table class="match-table">
+              <thead><tr><th>Kategorie</th><th>Hodnota</th></tr></thead>
+              <tbody>
+                <tr><td class="match-round">Celkový počet ATP titulů</td><td class="match-score win">94</td></tr>
+                <tr><td class="match-round">Grand Slam tituly</td><td class="match-score win">8</td></tr>
+                <tr><td class="match-round">Grandslamová finále celkem</td><td class="match-round">19 (11V / 8P)</td></tr>
+                <tr><td class="match-round">Týdnů na ATP #1</td><td class="match-score win">270</td></tr>
+                <tr><td class="match-round">Nepřetržitých týdnů na #1</td><td class="match-score win">157</td></tr>
+                <tr><td class="match-round">Celková bilance W/L</td><td class="match-round">1 068 / 238</td></tr>
+                <tr><td class="match-round">Výhry v %</td><td class="match-score win">81,7 %</td></tr>
+                <tr><td class="match-round">Celkové výdělky</td><td class="match-round">&gt; 21 mil. USD</td></tr>
+                <tr><td class="match-round">Masters Cup tituly</td><td class="match-score win">5 (1982, 1985, 1986, 1987, 1989)</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+    <div class="tl-spacer"></div>
+  </div>
+
+  <!-- 10 · COACH MURRAY -->
+  <div class="tl-item">
+    <div class="tl-spacer"></div>
+    <div class="tl-dot"><div class="tl-dot-inner"></div></div>
+    <div class="tl-card">
+      <div class="tl-year">2012</div>
+      <div class="tl-title">🎓 Trenér Andyho Murrayho</div>
+      <div class="tl-preview">Návrat do tenisu jako kouč – a okamžitý úspěch: OH zlatá, US Open, Australian Open.</div>
+      <div class="tl-toggle">+</div>
+      <div class="tl-detail">
+        <div class="tl-detail-inner">
+          <div class="tl-tags"><span class="tag">Koučink</span><span class="tag">Andy Murray</span><span class="tag">OH Zlatá</span></div>
+          <p>Po 18 letech se Ivan Lendl vrátil do světa tenisu – jako <b>kouč britské hvězdy Andyho Murrayho</b>. Výsledky přišly bleskurychle a byly ohromující.</p>
+          <p>Pod Lendlovým vedením Murray dosáhl svých největších triumfů: <b>zlatá olympijská medaile</b> na OH v Londýně 2012, vítězství na <b>US Open 2012</b> – čímž ukončil 76letou britskou čekací dobu na grandslamový titul, a <b>Wimbledon 2013</b>, kde jako první Brit od roku 1936 triumfoval na trávě.</p>
+          <p>Lendl dokázal Murraymu přenést svůj drive, psychickou odolnost a víru ve vítězství – stejné vlastnosti, které jeho samotnému přinesly osm grandslamů. Tenisový svět tak Lendla poznal ještě jednou – jako výjimečného mentora.</p>
+          <div class="match-block">
+            <div class="match-block-title">🏆 Klíčové zápasy Murrayho pod vedením Lendla</div>
+            <table class="match-table">
+              <thead><tr><th>Rok</th><th>Turnaj / Kolo</th><th>Soupeř</th><th>Skóre</th></tr></thead>
+              <tbody>
+                <tr><td class="match-year-col">2012</td><td class="match-round">OH Londýn – Finále</td><td class="match-opp">Roger Federer 🇨🇭</td><td class="match-score win">6–2, 6–1, 6–4 ✓ 🥇</td></tr>
+                <tr><td class="match-year-col">2012</td><td class="match-round">US Open – Finále</td><td class="match-opp">Novak Djokovič 🇷🇸</td><td class="match-score win">7–6(10), 7–5, 2–6, 3–6, 6–2 ✓</td></tr>
+                <tr><td class="match-year-col">2013</td><td class="match-round">Wimbledon – Finále</td><td class="match-opp">Novak Djokovič 🇷🇸</td><td class="match-score win">6–4, 7–5, 6–4 ✓</td></tr>
+                <tr><td class="match-year-col">2013</td><td class="match-round">Australian Open – Finále</td><td class="match-opp">Novak Djokovič 🇷🇸</td><td class="match-score loss">6–7, 7–6, 6–3, 6–2 ✗</td></tr>
+                <tr><td class="match-year-col">2016</td><td class="match-round">OH Río de Janeiro – Finále</td><td class="match-opp">Juan Martín del Potro 🇦🇷</td><td class="match-score win">7–5, 4–6, 6–2, 7–5 ✓ 🥇</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- /.tl-wrap -->
+
+<!-- ══════════════════  QR CODE  ══════════════════ -->
+<section class="qr-sec">
+  <h3>Sdílejte tuto stránku</h3>
+  <p>Naskenujte QR kód pro zobrazení webu na mobilním zařízení</p>
+  <div id="qrcode"></div>
+  <div class="qr-url" id="qr-url-text"></div>
+</section>
+
+<!-- ══════════════════  FOOTER  ══════════════════ -->
+<footer>
+  <div class="footer-title">Tenisový klub Ostrava</div>
+  <div class="footer-legend">„Našeho klubu Ivan Lendl čestný člen"</div>
+  <div class="footer-sub" style="margin-top:16px;">Foto: Zděněk Bernadt</div>
+</footer>
+
+<!-- ─── SCRIPTS ─── -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  /* ── timeline toggle ── */
+  function toggleCard(card) {
+    const detail = card.querySelector('.tl-detail');
+    const icon   = card.querySelector('.tl-toggle');
+    const isOpen = card.classList.contains('open');
+
+    // close any other open cards
+    document.querySelectorAll('.tl-card.open').forEach(c => {
+      c.classList.remove('open');
+      c.querySelector('.tl-detail').classList.remove('open');
+      c.querySelector('.tl-toggle').textContent = '+';
+    });
+
+    if (!isOpen) {
+      card.classList.add('open');
+      detail.classList.add('open');
+      icon.textContent = '×';
+      setTimeout(() => card.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+    }
+  }
+
+  // Attach click + touchend to every card for reliable mobile support.
+  // Ignore taps that originate inside the already-open detail panel.
+  document.querySelectorAll('.tl-card').forEach(card => {
+    card.addEventListener('click', function(e) {
+      if (e.target.closest('.tl-detail')) return;
+      toggleCard(this);
+    });
+  });
+
+
+
+  /* ── QR code ── */
+  const url = window.location.href.split('?')[0];
+  document.getElementById('qr-url-text').textContent = url;
+  new QRCode(document.getElementById('qrcode'), {
+    text: url,
+    width: 180,
+    height: 180,
+    colorDark: '#000000',
+    colorLight: '#ffffff',
+    correctLevel: QRCode.CorrectLevel.H
+  });
+</script>
+</body>
+</html>
